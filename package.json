@@ -1,0 +1,21 @@
+{
+  "name": "morka",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MORKA - multiplayer VR facility survival (WebXR / Meta Quest)",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "server": "node server/index.js",
+    "test": "node --test server/tests/*.test.js client/tests/*.test.js"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "ws": "8.18.0"
+  },
+  "devDependencies": {
+    "vite": "5.4.11"
+  },
+  "engines": { "node": ">=22.13" }
+}

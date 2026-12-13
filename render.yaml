@@ -1,0 +1,24 @@
+# One-click Render blueprint for the MORKA server (Starter plan needed for a persistent disk).
+services:
+  - type: web
+    name: morka-server
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: morka-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: OWNER_ACCOUNT_ID
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://html-classic.itch.zone,*.itch.zone,https://itch.io
+      - key: TRUST_PROXY
+        value: "1"
+      - key: IP_HASH_SALT
+        generateValue: true
+      - key: TURN_URLS
+        sync: false
+      - key: TURN_SECRET
+        sync: false

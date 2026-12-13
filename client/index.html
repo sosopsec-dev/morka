@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>MORKA</title>
+  <meta name="description" content="MORKA - Mine. Explore. Survive. Multiplayer VR facility survival for Meta Quest." />
+  <script src="./morka-config.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0a0a0b; color: #ddd; font-family: "Courier New", monospace; overflow: hidden; }
+    canvas { display: block; }
+    #overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at center, #1c1c1e 0%, #070708 70%); z-index: 10; text-align: center; padding: 20px; }
+    #overlay.hidden { display: none; }
+    #logo { font: 900 clamp(56px, 12vw, 140px)/1 Impact, "Arial Black", sans-serif; letter-spacing: 4px; color: #e6e4e0; text-shadow: 0 4px 0 #000; position: relative; }
+    #logo::after { content: ''; position: absolute; left: -4%; right: -4%; bottom: 8%; height: 14%; background: #8e1414; z-index: -1; transform: rotate(-2deg); }
+    #tag { font: bold 20px "Trebuchet MS", sans-serif; letter-spacing: 6px; color: #bbb; }
+    .btn { font: bold 22px "Courier New", monospace; color: #fff; background: #000; border: 3px dotted #fff; padding: 14px 34px; cursor: pointer; letter-spacing: 3px; }
+    .btn:hover, .btn:focus { background: #fff; color: #000; outline: none; }
+    .btn[disabled] { opacity: 0.35; cursor: default; }
+    .small { font-size: 13px; color: #9a9a9a; max-width: 560px; line-height: 1.5; }
+    #status { font-size: 14px; color: #d8a818; min-height: 18px; }
+    #err { color: #ff6a5a; font-size: 14px; max-width: 560px; }
+    #desktopHud { position: fixed; left: 10px; bottom: 10px; font-size: 12px; color: #888; z-index: 5; pointer-events: none; display: none; }
+  </style>
+</head>
+<body>
+  <div id="overlay">
+    <div id="logo">MORKA</div>
+    <div id="tag">MINE. EXPLORE. SURVIVE.</div>
+    <button id="enterVR" class="btn" disabled>CHECKING VR...</button>
+    <button id="openTab" class="btn" style="display:none">OPEN IN FULL WINDOW</button>
+    <div id="status"></div>
+    <div id="err"></div>
+    <div class="small">
+      Meta Quest: open this page in the Quest Browser and press ENTER VR.<br>
+      Move by pushing the world with your arms. Grip = grab. Trigger = select.<br>
+      Hold X to talk (when push-to-talk is on). B = player tablet.
+    </div>
+    <button id="desktop" class="btn" style="font-size:14px;padding:8px 18px">DESKTOP PREVIEW (NO VR)</button>
+  </div>
+  <div id="desktopHud">DESKTOP PREVIEW - mouse look (drag) - WASD dev move - click panels - not the VR experience</div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
